@@ -1,0 +1,2 @@
+import {dictionary} from '../../lib/i18n';
+import MarketTable from '../../components/MarketTable';import t from '../../lib/prototype.json';export const metadata={title:'Market Insights',description:t['mk.pageText']};export default async function Page(){const t=await dictionary();return <><section className="innerhero"><div className="wrap"><div className="eyebrow">Home / Market Insights</div><h1>{t['mk.pageTitle']}</h1><p>{t['mk.pageText']}</p></div></section><section className="wrap section"><h2>{t['mk.title']}</h2><MarketTable/></section></>}

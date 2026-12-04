@@ -1,0 +1,1 @@
+export default function Cards({items}){return <div className="cards">{items.map(([title,text],i)=><article key={title}><span className="num">0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>}
