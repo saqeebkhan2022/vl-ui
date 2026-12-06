@@ -52,7 +52,7 @@ const footerSections = [
       ["/contact", "Help Centre"],
       ["/contact", "FAQs"],
       ["/contact", "Technical Support"],
-      ["/contact", "Contact Us"],
+      ["/contact-us", "Contact Us"],
     ],
   },
 ];
@@ -426,6 +426,7 @@ export default function Footer() {
         ====================================== */}
 
         <div
+          id="legal"
           className="
             border-t! border-[#282c49]!
             py-7!
