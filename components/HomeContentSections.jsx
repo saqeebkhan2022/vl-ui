@@ -3,7 +3,8 @@ import { ArrowRight, CalendarDays } from "lucide-react";
 import ArticleCards from "./ArticleCards";
 import { imageUrl, plain, safeLink } from "../lib/publicData";
 
-const previewCount = 4;
+const webinarPreviewCount = 4;
+const articlePreviewCount = 6;
 
 function timestamp(value) {
   const parsed = Date.parse(value || "");
@@ -27,7 +28,7 @@ export default function HomeContentSections({
     }))
     .filter((webinar) => webinar.scheduledTime >= now && webinar.scheduledTime > 0)
     .sort((a, b) => a.scheduledTime - b.scheduledTime)
-    .slice(0, previewCount);
+    .slice(0, webinarPreviewCount);
   const articles = articlesResult.rows
     .filter((article) => article.language === language)
     .slice()
@@ -36,7 +37,7 @@ export default function HomeContentSections({
         timestamp(b.updated_at || b.created_at) -
         timestamp(a.updated_at || a.created_at)
     )
-    .slice(0, previewCount)
+    .slice(0, articlePreviewCount)
     .map((article) => ({
       ...article,
       cover: imageUrl(article.image_url),
