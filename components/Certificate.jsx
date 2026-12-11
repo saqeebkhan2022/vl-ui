@@ -39,7 +39,7 @@ export default function Certificate({ label = "View certificate", t = {} }) {
         </div>
         <iframe
           className="cert-pdf"
-          src={`${certificateUrl}#page=1&zoom=page-fit&toolbar=0&navpanes=0`}
+          src={`${certificateUrl}#page=1&toolbar=0&navpanes=0`}
           title={title}
         />
       </dialog>

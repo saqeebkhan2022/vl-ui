@@ -97,5 +97,5 @@ main { overflow-x: clip; }
 .certhead{flex:0 0 auto;gap:18px;padding:12px 20px}
 .cert-head-actions{display:flex;align-items:center;gap:16px;margin-inline-start:auto}
 .cert-head-actions a{color:#8f6a20;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700;white-space:nowrap}
-.cert-pdf{display:block;flex:1;min-height:0;width:100%;border:0;background:#fff}
-@media(max-width:600px){.certdialog[open]{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.certhead{flex-wrap:wrap;gap:10px;padding:12px}.cert-head-actions{order:2;width:100%;gap:12px;margin:0}.certhead button{order:3;margin-inline-start:auto}.cert-pdf{min-height:0}}
+.cert-pdf{display:block;flex:0 1 auto;min-height:0;width:min(100%,58vh,636px);height:min(82vh,900px);margin:auto;border:0;background:#fff}
+@media(max-width:600px){.certdialog[open]{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.certhead{flex-wrap:wrap;gap:10px;padding:12px}.cert-head-actions{order:2;width:100%;gap:12px;margin:0}.certhead button{order:3;margin-inline-start:auto}.cert-pdf{width:min(100%,52vh);height:74vh}}
