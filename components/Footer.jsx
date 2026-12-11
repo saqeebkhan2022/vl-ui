@@ -6,53 +6,24 @@ import Link from "next/link";
 
 const footerSections = [
   {
-    title: "Services",
+    title: "footer.navigation",
     links: [
-      ["/contact", "Ways to Trade (Consultation)"],
-      ["/brokers", "Broker Ecosystem"],
-      ["/traders", "Platform Setup (MT4/MT5)"],
-      ["/traders", "Analysis Tools"],
+      ["/", "nav.home"],
+      ["/about", "nav.about"],
+      ["/markets", "nav.markets"],
+      ["/articles", "nav.articles"],
+      ["/traders", "nav.traders"],
+      ["/careers", "nav.careers"],
+      ["/contact-us", "nav.contact"],
     ],
   },
-
   {
-    title: "Markets",
+    title: "footer.support",
     links: [
-      ["/markets", "Forex"],
-      ["/markets", "Commodities"],
-      ["/articles", "Daily Market Analysis"],
-      ["/traders", "Economic Calendar"],
-    ],
-  },
-
-  {
-    title: "Academy",
-    links: [
-      ["/traders", "Trading Academy"],
-      ["/articles", "Risk Management"],
-      ["/webinars", "Expert Webinars"],
-      ["/register", "Start Trading"],
-    ],
-  },
-
-  {
-    title: "Company",
-    links: [
-      ["/about", "About Victory Line"],
-      ["/about", "Meet the Experts"],
-      ["/cma-certificate", "Safety & Regulation"],
-      ["/careers", "Careers"],
-      ["/contact", "Offices & Press"],
-    ],
-  },
-
-  {
-    title: "Support",
-    links: [
-      ["/contact", "Help Centre"],
-      ["/contact", "FAQs"],
-      ["/contact", "Technical Support"],
-      ["/contact-us", "Contact Us"],
+      ["/contact", "footer.help"],
+      ["/contact", "footer.faqs"],
+      ["/contact", "footer.technical"],
+      ["/contact-us", "nav.contact"],
     ],
   },
 ];
@@ -62,12 +33,12 @@ const footerSections = [
 // ==========================================
 
 const legalLinks = [
-  ["/terms-conditions", "Terms & Conditions"],
-  ["/privacy-policy", "Privacy Policy"],
-  ["/aml-kyc-policy", "AML & KYC Policy"],
-  ["/introducer-disclosure", "Introducer Disclosure"],
-  ["/risk-disclosure", "Risk Disclosure"],
-  ["/brand-policy", "Brand Policy"],
+  ["/terms-conditions", "f.terms"],
+  ["/privacy-policy", "f.privacy"],
+  ["/aml-kyc-policy", "f.aml"],
+  ["/introducer-disclosure", "f.intro"],
+  ["/risk-disclosure", "f.riskD"],
+  ["/brand-policy", "footer.brand"],
 ];
 
 // ==========================================
@@ -158,7 +129,7 @@ const contactLink = `
 // FOOTER COMPONENT
 // ==========================================
 
-export default function Footer() {
+export default function Footer({ t }) {
   const year = new Date().getFullYear();
 
   const configuredSocials = socialLinks.filter(
@@ -181,7 +152,7 @@ export default function Footer() {
       <div
         className="
           mx-auto! w-full!
-          max-w-[1440px]!
+          max-w-[1240px]!
           px-5! pt-12!
           sm:px-8!
           lg:px-10! lg:pt-14!
@@ -199,9 +170,8 @@ export default function Footer() {
             gap-x-7! gap-y-9!
 
             sm:grid-cols-2!
-            lg:grid-cols-3!
-
-            xl:grid-cols-[1.45fr_repeat(5,minmax(0,1fr))]!
+            lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1fr)]!
+            items-start!
 
             pb-9!
           "
@@ -224,7 +194,7 @@ export default function Footer() {
 
             <Link
               href="/"
-              aria-label="Victory Line homepage"
+              aria-label={t["footer.home"]}
               className="
                 inline-flex!
                 items-center! justify-center!
@@ -277,9 +247,7 @@ export default function Footer() {
                 text-[#b8bdd1]!
               "
             >
-              Victory Line Introduction Financial
-              Services L.L.C. acts exclusively as a
-              financial introducer and consultant.
+              {t["footer.companyText"]}
             </p>
 
             {/* ==================================
@@ -364,7 +332,7 @@ export default function Footer() {
                   text-white!
                 "
               >
-                {section.title}
+                {t[section.title]}
               </h3>
 
               {/* Gold underline */}
@@ -382,17 +350,16 @@ export default function Footer() {
               {/* Navigation links */}
 
               <ul
-                className="
-                  m-0! p-0!
-                  flex! flex-col!
-                  gap-3!
-                  list-none!
-                "
+                className={`m-0! p-0! ${
+                  section.title === "footer.navigation"
+                    ? "grid! grid-cols-2! gap-x-6! gap-y-3!"
+                    : "flex! flex-col! gap-3!"
+                } list-none!`}
               >
                 {section.links.map(
-                  ([href, label]) => (
+                  ([href, labelKey]) => (
                     <li
-                      key={label}
+                      key={labelKey}
                       className="
                         m-0! p-0!
                         min-w-0!
@@ -409,7 +376,7 @@ export default function Footer() {
                         
 
                         <span className="min-w-0!">
-                          {label}
+                          {t[labelKey]}
                         </span>
 
                       </Link>
@@ -433,7 +400,7 @@ export default function Footer() {
           "
         >
           <nav
-            aria-label="Legal policies"
+            aria-label={t["footer.legal"]}
             className="
               flex! flex-wrap!
               items-center! justify-center!
@@ -449,11 +416,11 @@ export default function Footer() {
                 text-white!
               "
             >
-              Legal :
+              {t["footer.legal"]}:
             </span>
 
             {legalLinks.map(
-              ([href, label], index) => (
+              ([href, labelKey], index) => (
                 <div
                   key={href}
                   className="
@@ -485,7 +452,7 @@ export default function Footer() {
                       hover:text-[#d6b268]!
                     "
                   >
-                    {label}
+                    {t[labelKey]}
                   </Link>
                 </div>
               )
@@ -503,7 +470,7 @@ export default function Footer() {
 {showPaymentMethods && (
   <div className="border-t! border-[#282c49]! py-8!">
     <p className="m-0! mb-5! text-center! text-[12px]! font-normal! text-[#9ca1bb]!">
-      Payment methods available through participating partner brokers
+      {t["footer.payments"]}
     </p>
 
     <div className="flex! flex-wrap! items-center! justify-center! gap-3! sm:gap-5!">
@@ -572,15 +539,7 @@ export default function Footer() {
               text-center!
             "
           >
-            <strong className="font-semibold! text-[#c2c5d8]!">
-              Risk warning:
-            </strong>{" "}
-            Trading leveraged products such as forex
-            and CFDs carries a high level of risk
-            and may not be suitable for all investors.
-            Victory Line acts only as an introducer;
-            it does not execute trades or hold
-            client funds.
+            {t["f.risk"]}
           </p>
         </div>
 
@@ -600,7 +559,7 @@ export default function Footer() {
         <div
           className="
             mx-auto!
-            max-w-[1440px]!
+            max-w-[1240px]!
 
             flex! flex-col!
             items-center!
@@ -648,7 +607,7 @@ export default function Footer() {
             </svg>
 
             <span>
-              Capital Market Authority (CMA)
+              {t["footer.regulator"]}
             </span>
 
             <span
@@ -667,7 +626,7 @@ export default function Footer() {
                 hover:underline!
               "
             >
-              Licence: 20200000252
+              {t["footer.licence"]}
             </Link>
           </div>
 
@@ -683,9 +642,7 @@ export default function Footer() {
               text-[#9ca1bb]!
             "
           >
-            © {year} Victory Line Introduction
-            Financial Services L.L.C.
-            All rights reserved.
+            {t["footer.rights"].replace("{year}", String(year))}
           </small>
 
         </div>

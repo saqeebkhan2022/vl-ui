@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" fill="none">
+  <title>AI Market Learning</title>
+  <desc>An abstract financial dashboard with market charts and connected data nodes. No people are shown.</desc>
+  <defs>
+    <linearGradient id="background" x1="74" y1="32" x2="720" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A2850"/>
+      <stop offset="1" stop-color="#080D24"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="75" y1="125" x2="575" y2="475" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172444"/>
+      <stop offset="1" stop-color="#0D1631"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="185" y1="400" x2="534" y2="235" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6B268"/>
+      <stop offset="1" stop-color="#7DE4F1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(244 212 -193 222 584 147)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36B8DB" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#36B8DB" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="30" y="58" width="744" height="470" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="16"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="560" rx="30" fill="url(#background)"/>
+  <rect width="800" height="560" rx="30" fill="url(#glow)"/>
+  <path d="M0 432C170 383 276 490 440 443C594 399 680 328 800 350V560H0V432Z" fill="#121D3B" fill-opacity=".72"/>
+  <path d="M40 95H760M40 145H760M40 195H760M40 245H760M40 295H760M40 345H760M40 395H760M40 445H760" stroke="#9BB5E8" stroke-opacity=".055"/>
+  <path d="M80 55V505M160 55V505M240 55V505M320 55V505M400 55V505M480 55V505M560 55V505M640 55V505M720 55V505" stroke="#9BB5E8" stroke-opacity=".045"/>
+
+  <g filter="url(#shadow)">
+    <rect x="54" y="74" width="500" height="412" rx="22" fill="url(#panel)" stroke="#97B8E9" stroke-opacity=".2"/>
+    <text x="82" y="112" fill="#AEBBD7" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2">AI MARKET LEARNING</text>
+    <circle cx="520" cy="108" r="4" fill="#65D9CE"/>
+    <text x="496" y="113" text-anchor="end" fill="#75DCD1" font-family="Arial, sans-serif" font-size="10">LIVE MODEL</text>
+
+    <text x="82" y="156" fill="#F5F7FF" font-family="Arial, sans-serif" font-size="22" font-weight="700">Market intelligence</text>
+    <text x="82" y="180" fill="#8796B8" font-family="Arial, sans-serif" font-size="12">Learn patterns. Understand the data.</text>
+    <rect x="423" y="135" width="103" height="30" rx="15" fill="#20375A"/>
+    <circle cx="440" cy="150" r="4" fill="#D6B268"/>
+    <text x="452" y="154" fill="#DCE5F8" font-family="Arial, sans-serif" font-size="10">INSIGHT MODE</text>
+
+    <rect x="82" y="205" width="442" height="210" rx="12" fill="#0B142C" fill-opacity=".72" stroke="#9BB5E8" stroke-opacity=".1"/>
+    <path d="M104 250H502M104 290H502M104 330H502M104 370H502" stroke="#A8B9D7" stroke-opacity=".12"/>
+    <path d="M104 225V395M204 225V395M304 225V395M404 225V395" stroke="#A8B9D7" stroke-opacity=".08"/>
+
+    <rect x="122" y="333" width="18" height="48" rx="4" fill="#D6B268" fill-opacity=".64"/>
+    <rect x="164" y="311" width="18" height="70" rx="4" fill="#4DC8D5" fill-opacity=".58"/>
+    <rect x="206" y="321" width="18" height="60" rx="4" fill="#D6B268" fill-opacity=".64"/>
+    <rect x="248" y="286" width="18" height="95" rx="4" fill="#4DC8D5" fill-opacity=".58"/>
+    <rect x="290" y="300" width="18" height="81" rx="4" fill="#D6B268" fill-opacity=".64"/>
+    <rect x="332" y="267" width="18" height="114" rx="4" fill="#4DC8D5" fill-opacity=".58"/>
+    <rect x="374" y="278" width="18" height="103" rx="4" fill="#D6B268" fill-opacity=".64"/>
+    <rect x="416" y="242" width="18" height="139" rx="4" fill="#4DC8D5" fill-opacity=".58"/>
+    <path d="M112 326L166 301L210 310L252 276L295 287L337 254L379 264L424 230L490 242" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="424" cy="230" r="5" fill="#7DE4F1" stroke="#0B142C" stroke-width="3"/>
+
+    <rect x="82" y="433" width="134" height="34" rx="9" fill="#182949" stroke="#9BB5E8" stroke-opacity=".12"/>
+    <text x="98" y="447" fill="#8293B4" font-family="Arial, sans-serif" font-size="9">PATTERN SCORE</text>
+    <text x="98" y="461" fill="#F4F7FF" font-family="Arial, sans-serif" font-size="13" font-weight="700">82.4</text>
+    <path d="M166 458L174 451L182 454L190 443L198 446" stroke="#67D7CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="229" y="433" width="134" height="34" rx="9" fill="#182949" stroke="#9BB5E8" stroke-opacity=".12"/>
+    <text x="245" y="447" fill="#8293B4" font-family="Arial, sans-serif" font-size="9">LEARNING PATH</text>
+    <text x="245" y="461" fill="#F4F7FF" font-family="Arial, sans-serif" font-size="13" font-weight="700">03 / 05</text>
+    <path d="M312 455H345" stroke="#334667" stroke-width="4" stroke-linecap="round"/>
+    <path d="M312 455H333" stroke="#D6B268" stroke-width="4" stroke-linecap="round"/>
+
+    <rect x="376" y="433" width="148" height="34" rx="9" fill="#182949" stroke="#9BB5E8" stroke-opacity=".12"/>
+    <text x="392" y="447" fill="#8293B4" font-family="Arial, sans-serif" font-size="9">RISK AWARENESS</text>
+    <text x="392" y="461" fill="#F4F7FF" font-family="Arial, sans-serif" font-size="13" font-weight="700">Balanced</text>
+    <circle cx="504" cy="451" r="8" fill="#173D47"/>
+    <path d="M500 451L503 454L508 448" stroke="#67D7CF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g>
+    <rect x="585" y="101" width="164" height="164" rx="24" fill="#172747" stroke="#8CB7E7" stroke-opacity=".25"/>
+    <circle cx="667" cy="183" r="51" fill="#10203B" stroke="#57CFD9" stroke-opacity=".6"/>
+    <circle cx="667" cy="183" r="40" stroke="#D6B268" stroke-opacity=".6" stroke-dasharray="3 7"/>
+    <path d="M643 183H655L662 169L673 198L681 183H691" stroke="#66D9DE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="643" cy="183" r="4" fill="#D6B268"/>
+    <circle cx="691" cy="183" r="4" fill="#D6B268"/>
+    <text x="667" y="236" text-anchor="middle" fill="#C5D0E8" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">NEURAL SIGNAL</text>
+
+    <rect x="585" y="286" width="164" height="112" rx="18" fill="#172747" stroke="#8CB7E7" stroke-opacity=".2"/>
+    <text x="605" y="314" fill="#899AB9" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">CONNECTED DATA</text>
+    <path d="M615 354L648 336L684 357L719 331M648 336L657 375L684 357L704 379" stroke="#517495" stroke-width="1.5"/>
+    <circle cx="615" cy="354" r="6" fill="#D6B268"/>
+    <circle cx="648" cy="336" r="6" fill="#57CFD9"/>
+    <circle cx="684" cy="357" r="7" fill="#78D9D4"/>
+    <circle cx="719" cy="331" r="5" fill="#D6B268"/>
+    <circle cx="657" cy="375" r="4" fill="#6388C1"/>
+    <circle cx="704" cy="379" r="4" fill="#6388C1"/>
+
+    <rect x="585" y="418" width="164" height="56" rx="16" fill="#D6B268"/>
+    <path d="M605 449L614 440L622 445L633 431" stroke="#111936" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M628 431H633V436" stroke="#111936" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="644" y="444" fill="#111936" font-family="Arial, sans-serif" font-size="10" font-weight="700">BUILD</text>
+    <text x="644" y="459" fill="#111936" font-family="Arial, sans-serif" font-size="10" font-weight="700">KNOWLEDGE</text>
+  </g>
+</svg>

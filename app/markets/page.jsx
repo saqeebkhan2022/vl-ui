@@ -1,2 +1,33 @@
-import {dictionary} from '../../lib/i18n';
-import MarketTable from '../../components/MarketTable';import t from '../../lib/prototype.json';export const metadata={title:'Market Insights',description:t['mk.pageText']};export default async function Page(){const t=await dictionary();return <><section className="innerhero"><div className="wrap"><div className="eyebrow">Home / Market Insights</div><h1>{t['mk.pageTitle']}</h1><p>{t['mk.pageText']}</p></div></section><section className="wrap section"><h2>{t['mk.title']}</h2><MarketTable/></section></>}
+import { dictionary, locale } from "../../lib/i18n";
+import MarketTable from "../../components/MarketTable";
+import PageHero from "../../components/PageHero";
+import { site } from "../../lib/publicData";
+
+export async function generateMetadata() {
+  const t = await dictionary();
+  return {
+    title: t["mk.pageTitle"],
+    description: t["mk.pageText"],
+    alternates: { canonical: `${site}/markets` },
+  };
+}
+
+export default async function Page() {
+  const [t, language] = await Promise.all([dictionary(), locale()]);
+
+  return (
+    <>
+      <PageHero
+        variant="markets"
+        eyebrow={`${t["nav.home"]} / ${t["nav.markets"]}`}
+        title={t["mk.pageTitle"]}
+        description={t["mk.pageText"]}
+        t={t}
+      />
+      <section className="wrap section">
+        <h2>{t["mk.title"]}</h2>
+        <MarketTable t={t} language={language} />
+      </section>
+    </>
+  );
+}

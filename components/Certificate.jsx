@@ -1,4 +1,48 @@
 "use client";
-import {useRef} from 'react';
-export const details=[['Entity','Victory Line Introduction Financial Services L.L.C.'],['Regulator','Capital Market Authority (CMA)'],['Licence no.','20200000252'],['Category','Category (5) — financial introduction'],['Registered office','Office 3907, Latifa Towers, Sheikh Zayed Road, Dubai'],['Branch','Al Moosa Tower 2, Sheikh Zayed Road, Dubai']];
-export default function Certificate({label='View certificate'}){const ref=useRef(null);const url=process.env.NEXT_PUBLIC_CMA_CERTIFICATE;return <><button className="certlink" onClick={()=>ref.current.showModal()}>{label}</button><dialog ref={ref} className="certdialog" onClick={e=>{if(e.target===ref.current)ref.current.close()}}><div className="certhead"><strong>CMA licence certificate</strong><button aria-label="Close certificate" onClick={()=>ref.current.close()}>×</button></div><div className="certgrid"><div className="certpreview">{url?<a href={url} target="_blank" rel="noreferrer">Open official certificate ↗</a>:<div className="certpaper"><span style={{fontSize:44}}>▤</span><b>Official CMA certificate</b><p>High-resolution scan to be supplied by compliance.</p></div>}</div><div><dl>{details.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><small>Details from the supplied prototype. Compliance to confirm before launch.</small></div></div></dialog></>}
+
+import { useRef } from "react";
+
+const certificateUrl = "/api/cma-license";
+
+export default function Certificate({ label = "View certificate", t = {} }) {
+  const ref = useRef(null);
+  const title = t["cert.title"] || "CMA licence certificate";
+
+  return (
+    <>
+      <button className="certlink" onClick={() => ref.current.showModal()}>
+        {label}
+      </button>
+      <dialog
+        ref={ref}
+        className="certdialog"
+        onClick={(event) => {
+          if (event.target === ref.current) ref.current.close();
+        }}
+      >
+        <div className="certhead">
+          <strong>{title}</strong>
+          <div className="cert-head-actions">
+            <a href={certificateUrl} target="_blank" rel="noreferrer">
+              {t["cert.open"] || "Open official licence PDF"}
+            </a>
+            <a href={certificateUrl} download>
+              {t["cert.download"] || "Download licence PDF"}
+            </a>
+          </div>
+          <button
+            aria-label={t["common.close"] || "Close"}
+            onClick={() => ref.current.close()}
+          >
+            ×
+          </button>
+        </div>
+        <iframe
+          className="cert-pdf"
+          src={`${certificateUrl}#page=1&zoom=page-fit&toolbar=0&navpanes=0`}
+          title={title}
+        />
+      </dialog>
+    </>
+  );
+}

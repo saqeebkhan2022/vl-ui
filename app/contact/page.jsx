@@ -1,34 +1,31 @@
 import { dictionary, locale } from "../../lib/i18n";
 import { site } from "../../lib/publicData";
+import PageHero from "../../components/PageHero";
 
-const officeAddress =
-  "Office B3907, Latifa Tower, Sheikh Zayed Road, Trade Center 1, Dubai, United Arab Emirates";
 const telephone = "+971 (4) 4909 200";
 const telephoneLink = "+97144909200";
 const email = "info@victoryline.ae";
 const mapUrl =
   "https://www.google.com/maps/search/?api=1&query=Latifa+Tower%2C+Sheikh+Zayed+Road%2C+Dubai%2C+United+Arab+Emirates";
 
-export const metadata = {
-  title: "Contact VictoryLine Financial Trading",
-  description:
-    "Contact VictoryLine Financial Trading in Dubai for financial consultation and broker introduction inquiries. Call +971 (4) 4909 200 or email info@victoryline.ae.",
-  alternates: { canonical: `${site}/contact-us` },
-  openGraph: {
-    type: "website",
-    title: "Contact VictoryLine Financial Trading",
-    description:
-      "Find VictoryLine's Dubai office address, phone number and official email.",
-    url: `${site}/contact-us`,
-  },
-  twitter: {
-    card: "summary",
-    title: "Contact VictoryLine Financial Trading",
-    description:
-      "Find VictoryLine's Dubai office address, phone number and official email.",
-  },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata() {
+  const t = await dictionary();
+  const title = t["contact.pageTitle"];
+  const description = t["contact.pageText"];
+  return {
+    title,
+    description,
+    alternates: { canonical: `${site}/contact-us` },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `${site}/contact-us`,
+    },
+    twitter: { card: "summary", title, description },
+    robots: { index: true, follow: true },
+  };
+}
 
 export default async function Page() {
   const [t, lang] = await Promise.all([dictionary(), locale()]);
@@ -38,7 +35,7 @@ export default async function Page() {
       {
         "@type": "ContactPage",
         name: t["contact.pageTitle"],
-        description: metadata.description,
+        description: t["contact.pageText"],
         url: `${site}/contact-us`,
         inLanguage: lang,
         mainEntity: { "@id": `${site}/#organization` },
@@ -69,19 +66,19 @@ export default async function Page() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="innerhero">
-        <div className="wrap">
-          <div className="eyebrow">{t["contact.eyebrow"]}</div>
-          <h1>{t["contact.pageTitle"]}</h1>
-          <p>{t["contact.pageText"]}</p>
-        </div>
-      </section>
+      <PageHero
+        variant="contact"
+        eyebrow={t["contact.eyebrow"]}
+        title={t["contact.pageTitle"]}
+        description={t["contact.pageText"]}
+        t={t}
+      />
       <section className="wrap section contact-page">
         <div className="contact-details">
           <h2>{t["contact.title"]}</h2>
           <div className="contact-detail">
             <h3>{t["contact.address"]}</h3>
-            <p>{officeAddress}</p>
+            <p>{t["contact.addressValue"]}</p>
             <a href={mapUrl} target="_blank" rel="noopener noreferrer">
               {t["contact.map"]} ↗
             </a>

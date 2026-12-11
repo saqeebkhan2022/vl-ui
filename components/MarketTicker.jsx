@@ -1,1 +1,56 @@
-'use client';import useQuotes from '../lib/useQuotes';export default function MarketTicker(){const d=useQuotes();return <div className="marketstrip"><b>MARKET QUOTES</b><div className="tickwindow">{d.quotes.length?<div className="ticktrack">{[0,1].map(n=><div className="tickgroup" key={n} aria-hidden={n===1}>{d.quotes.map(x=><span key={x.symbol}><strong>{x.symbol}</strong> {x.price.toLocaleString('en-US',{maximumFractionDigits:6})} {x.percent!==null&&<i className={x.percent>=0?'up':'down'}>{x.percent>=0?'▲':'▼'} {Math.abs(x.percent).toFixed(2)}%</i>}</span>)}<span>{d.state==='stale'?'Cached — provider unavailable':'Twelve Data · latest available quotes'}</span></div>)}</div>:<div className="quoteempty">{d.state==='loading'?'Connecting to market feed…':'Market feed unavailable'}</div>}</div></div>}
+"use client";
+
+import useQuotes from "../lib/useQuotes";
+
+function numberLocale(language) {
+  return language === "ar" ? "ar" : language === "hi" ? "hi-IN" : "en-US";
+}
+
+export default function MarketTicker({ t, language }) {
+  const data = useQuotes();
+  const locale = numberLocale(language);
+
+  return (
+    <div className="marketstrip">
+      <b>{t["mk.ticker"]}</b>
+      <div className="tickwindow">
+        {data.quotes.length ? (
+          <div className="ticktrack">
+            {[0, 1].map((copy) => (
+              <div className="tickgroup" key={copy} aria-hidden={copy === 1}>
+                {data.quotes.map((quote) => (
+                  <span key={quote.symbol}>
+                    <strong>{quote.symbol}</strong>{" "}
+                    {quote.price.toLocaleString(locale, {
+                      maximumFractionDigits: 6,
+                    })}{" "}
+                    {quote.percent !== null && (
+                      <i className={quote.percent >= 0 ? "up" : "down"}>
+                        {quote.percent >= 0 ? "▲" : "▼"}{" "}
+                        {Math.abs(quote.percent).toLocaleString(locale, {
+                          maximumFractionDigits: 2,
+                        })}
+                        %
+                      </i>
+                    )}
+                  </span>
+                ))}
+                <span>
+                  {data.state === "stale"
+                    ? t["mk.cachedUnavailable"]
+                    : t["mk.latestQuotes"]}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="quoteempty">
+            {data.state === "loading"
+              ? t["mk.connecting"]
+              : t["mk.feedUnavailable"]}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

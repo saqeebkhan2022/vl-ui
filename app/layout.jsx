@@ -4,31 +4,29 @@ import "./globals.css";
 import { site } from "../lib/publicData";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-export const metadata = {
-  metadataBase: new URL(site),
-  alternates: { canonical: site },
-  title: {
-    default: "Victory Line | Financial Services Introduction",
-    template: "%s | Victory Line",
-  },
-  description:
-    "Learn about Victory Line's regulated financial introduction and consultation services in Dubai, UAE. Contact our team for official company and service information.",
-  openGraph: {
-    siteName: "Victory Line",
-    type: "website",
-    title: "Victory Line | Financial Services Introduction",
-    description:
-      "Learn about Victory Line's regulated financial introduction and consultation services in Dubai, UAE.",
-    url: site,
-  },
-  twitter: {
-    card: "summary",
-    title: "Victory Line | Financial Services Introduction",
-    description:
-      "Learn about Victory Line's regulated financial introduction and consultation services in Dubai, UAE.",
-  },
-  robots: { index: true, follow: true },
-};
+
+export async function generateMetadata() {
+  const t = await dictionary();
+  const title = t["site.title"];
+  const description = t["site.description"];
+
+  return {
+    metadataBase: new URL(site),
+    alternates: { canonical: site },
+    title: { default: title, template: `%s | ${t["site.name"]}` },
+    description,
+    openGraph: {
+      siteName: t["site.name"],
+      type: "website",
+      title,
+      description,
+      url: site,
+    },
+    twitter: { card: "summary", title, description },
+    robots: { index: true, follow: true },
+  };
+}
+
 export default async function Layout({ children }) {
   const lang = await locale(),
     t = await dictionary();

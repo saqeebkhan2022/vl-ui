@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import {
@@ -12,7 +11,9 @@ import { resourcePageContent } from "../../lib/resourcePageContent";
 import { resourceTranslations } from "../../lib/resourceTranslations";
 import { policyContent } from "../../lib/policyContent";
 import { site } from "../../lib/publicData";
-import { locale } from "../../lib/i18n";
+import { dictionary, locale } from "../../lib/i18n";
+import AIArtwork from "../../components/AIArtwork";
+import PageHero from "../../components/PageHero";
 
 const policyLinks = policyContent.map(({ slug, title }) => [slug, title]);
 
@@ -22,13 +23,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { resource } = await params;
+  const t = await dictionary();
   const resourcePage = resourcePageContent.find((item) => item.slug === resource);
   if (resourcePage) {
     const lang = await locale();
     const page = { ...resourcePage, ...resourceTranslations[lang]?.[resource] };
     const url = `${site}/${page.slug}`;
     const title = page.title;
-    const imageUrl = `${site}${page.heroImage}`;
     return {
       title,
       description: page.description,
@@ -38,13 +39,11 @@ export async function generateMetadata({ params }) {
         description: page.description,
         url,
         type: "website",
-        images: [{ url: imageUrl, alt: page.heroAlt }],
       },
       twitter: {
-        card: "summary_large_image",
+        card: "summary",
         title: `${title} | Victory Line`,
         description: page.description,
-        images: [imageUrl],
       },
       robots: { index: true, follow: true },
     };
@@ -72,61 +71,74 @@ export async function generateMetadata({ params }) {
   return item
     ? {
         title: item[1],
-        description: item[2] || "Official Victory Line resource.",
+        description: item[2] || t["site.description"],
         alternates: { canonical: `${site}/${resource}` },
       }
-    : { title: "Not found", robots: { index: false, follow: false } };
+    : { title: t["resource.notFound"], robots: { index: false, follow: false } };
 }
 
 export default async function Page({ params }) {
   const { resource } = await params;
-  const lang = await locale();
+  const [lang, t] = await Promise.all([locale(), dictionary()]);
   const policy = policyContent.find((item) => item.slug === resource);
   const resourcePage = resourcePageContent.find((item) => item.slug === resource);
   const translation = resourceTranslations[lang]?.[resource];
   const item = resources.find(([slug]) => slug === resource);
-  if (policy) return <PolicyPage policy={policy} />;
+  if (policy) return <PolicyPage policy={policy} lang={lang} t={t} />;
   if (resourcePage) {
     return (
       <ResourcePage
         resource={{ ...resourcePage, ...translation }}
         lang={translation ? lang : "en"}
+        t={t}
       />
     );
   }
   if (!item) notFound();
+  const fallbackTitle = translation?.title || item[1];
+  const fallbackDescription = translation?.description || item[2];
   return (
     <>
-      <section className="innerhero">
-        <div className="wrap">
-          <div className="eyebrow">VICTORY LINE</div>
-          <h1>{item[1]}</h1>
-        </div>
-      </section>
+      <PageHero
+        variant={`resource-${resource}`}
+        eyebrow={t["resource.eyebrow"]}
+        title={fallbackTitle}
+        t={t}
+      />
       <section className="wrap section articlebody">
-        <p>{item[2]}</p>
+        <p>{fallbackDescription}</p>
         <div className="actions">
           <Link className="btn" href="/contact">
-            Contact a consultant →
+            {t["resource.contact"]} →
           </Link>
           <Link className="textlink" href="/register">
-            Register
+            {t["common.register"]}
           </Link>
         </div>
-        <h2>Explore related resources</h2>
+        <h2>{t["common.relatedResources"]}</h2>
         <div className="resource-links">
-          {extraResources.map(([label, href]) => (
-            <Link key={href} href={href}>
-              {label} →
-            </Link>
-          ))}
+          {extraResources.map(([label, href]) => {
+            const slug = href.replace(/^\//, "");
+            const resourcePage = resourcePageContent.find(
+              (entry) => entry.slug === slug
+            );
+            const translatedTitle =
+              resourceTranslations[lang]?.[slug]?.title ||
+              resourcePage?.title ||
+              label;
+            return (
+              <Link key={href} href={href}>
+                {translatedTitle} →
+              </Link>
+            );
+          })}
         </div>
       </section>
     </>
   );
 }
 
-function ResourcePage({ resource, lang }) {
+function ResourcePage({ resource, lang, t }) {
   const pageUrl = `${site}/${resource.slug}`;
   const labels = {
     en: { home: "Home", resources: "Trading resources", breadcrumb: "Breadcrumb", eyebrow: "VICTORY LINE · RESOURCE CENTER" },
@@ -161,7 +173,7 @@ function ResourcePage({ resource, lang }) {
     const textBlocks = featureGroup
       ? featureGroup.before
       : section.blocks.filter((block) => block.type !== "image");
-    const imageLeft = images.length > 0 && imageSectionIndex % 2 === 0;
+    const imageLeft = images.length > 0 && imageSectionIndex % 2 === 1;
     if (images.length) imageSectionIndex += 1;
     return { section, index, images, textBlocks, imageLeft, featureCards: featureGroup?.cards };
   });
@@ -174,10 +186,6 @@ function ResourcePage({ resource, lang }) {
         description: resource.description,
         inLanguage: lang,
         url: pageUrl,
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: `${site}${resource.heroImage}`,
-        },
         isPartOf: { "@type": "WebSite", name: "Victory Line", url: site },
       },
       {
@@ -226,12 +234,10 @@ function ResourcePage({ resource, lang }) {
             </Link>
           </div>
           <div className="resource-art">
-            <Image
-              src={resource.heroImage}
-              alt={resource.heroAlt}
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 850px) 40vw, 42vw"
+            <AIArtwork
+              variant={resource.slug}
+              title={resource.heroTitle}
+              labels={t}
             />
           </div>
         </div>
@@ -250,7 +256,7 @@ function ResourcePage({ resource, lang }) {
                   </span>
                   <h2>{section.heading}</h2>
                   {textBlocks.map((block, blockIndex) =>
-                    renderDocumentBlock(block, `${index}-${blockIndex}`)
+                    renderDocumentBlock(block, `${index}-${blockIndex}`, t)
                   )}
                   {featureCards && (
                     <div className="resource-feature-cards">
@@ -263,7 +269,8 @@ function ResourcePage({ resource, lang }) {
                           {card.blocks.map((block, blockIndex) =>
                             renderDocumentBlock(
                               block,
-                              `${index}-card-${cardIndex}-${blockIndex}`
+                              `${index}-card-${cardIndex}-${blockIndex}`,
+                              t
                             )
                           )}
                         </article>
@@ -275,13 +282,9 @@ function ResourcePage({ resource, lang }) {
                   <div className={`resource-section-visual${images.length > 1 ? " image-gallery" : ""}`}>
                     {images.map((image, imageIndex) => (
                       <figure className="resource-content-image" key={`${image.src}-${imageIndex}`}>
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          sizes={images.length > 1
-                            ? "(max-width: 760px) 30vw, 180px"
-                            : "(max-width: 760px) 100vw, 560px"}
+                        <AIArtwork
+                          variant={`${resource.slug}-${section.heading}-${image.src}`}
+                          title={`${section.heading}: ${image.alt}`}
                         />
                       </figure>
                     ))}
@@ -322,7 +325,7 @@ function extractFeatureCards(blocks) {
   };
 }
 
-function PolicyPage({ policy }) {
+function PolicyPage({ policy, lang, t }) {
   const pageUrl = `${site}/${policy.slug}`;
   const markdown = readFileSync(
     path.join(process.cwd(), "content", "policies", `${policy.slug}.md`),
@@ -336,17 +339,23 @@ function PolicyPage({ policy }) {
         "@type": "WebPage",
         name: policy.title,
         description: policy.description,
+        inLanguage: lang,
         url: pageUrl,
         isPartOf: { "@type": "WebSite", name: "Victory Line", url: site },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: site },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: t["nav.home"],
+            item: site,
+          },
           {
             "@type": "ListItem",
             position: 2,
-            name: "Legal policies",
+            name: t["footer.legal"],
             item: `${site}/#legal`,
           },
           { "@type": "ListItem", position: 3, name: policy.title, item: pageUrl },
@@ -366,22 +375,22 @@ function PolicyPage({ policy }) {
       <section className="innerhero policy-hero">
         <div className="wrap policy-hero-grid">
           <div>
-            <nav aria-label="Breadcrumb" className="policy-breadcrumbs">
-              <Link href="/">Home</Link>
+            <nav
+              aria-label={t["resource.breadcrumb"]}
+              className="policy-breadcrumbs"
+            >
+              <Link href="/">{t["nav.home"]}</Link>
               <span aria-hidden="true">/</span>
-              <Link href="/#legal">Legal policies</Link>
+              <Link href="/#legal">{t["footer.legal"]}</Link>
             </nav>
-            <div className="eyebrow">VICTORY LINE · POLICY LIBRARY</div>
+            <div className="eyebrow">{t["policy.library"]}</div>
             <h1>{policy.title}</h1>
           </div>
           <div className="policy-art">
-            <Image
-              src="/policies/policy-illustration.svg"
-              width={360}
-              height={300}
-              sizes="(max-width: 700px) 140px, 300px"
-              alt=""
-              priority
+            <AIArtwork
+              variant={`policy-${policy.slug}`}
+              title={policy.title}
+              labels={t}
             />
           </div>
         </div>
@@ -389,8 +398,8 @@ function PolicyPage({ policy }) {
 
       <div className="wrap section policy-layout">
         <aside className="policy-sidebar">
-          <h2>On this page</h2>
-          <nav aria-label="Policy sections">
+          <h2>{t["policy.onPage"]}</h2>
+          <nav aria-label={t["policy.onPage"]}>
             {sections.map((section, index) => (
               <a key={section.heading} href={`#policy-section-${index + 1}`}>
                 {section.heading}
@@ -398,7 +407,7 @@ function PolicyPage({ policy }) {
             ))}
           </nav>
           <div className="policy-sidebar-related">
-            <h2>Related policies</h2>
+            <h2>{t["policy.related"]}</h2>
             {policyLinks
               .filter(([slug]) => slug !== policy.slug)
               .map(([slug, title]) => (
@@ -427,7 +436,7 @@ function PolicyPage({ policy }) {
                 <h3>{section.heading}</h3>
               )}
               {section.blocks.map((block, blockIndex) =>
-                renderDocumentBlock(block, `${index}-${blockIndex}`)
+                renderDocumentBlock(block, `${index}-${blockIndex}`, t)
               )}
             </section>
           ))}
@@ -533,7 +542,7 @@ function groupResourceSections(sections) {
   return groups;
 }
 
-function renderDocumentBlock(block, key) {
+function renderDocumentBlock(block, key, t = {}) {
   if (block.type === "heading") {
     return block.level < 4 ? (
       <h3 className="resource-subheading" key={key}>{block.text}</h3>
@@ -544,11 +553,10 @@ function renderDocumentBlock(block, key) {
   if (block.type === "image") {
     return (
       <figure className="resource-content-image" key={key}>
-        <Image
-          src={block.src}
-          alt={block.alt}
-          fill
-          sizes="(max-width: 760px) 100vw, 760px"
+        <AIArtwork
+          variant={`${key}-${block.src}`}
+          title={block.alt || t["resource.genericArtTitle"] || "Financial resource"}
+          labels={t}
         />
       </figure>
     );

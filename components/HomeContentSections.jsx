@@ -11,14 +11,17 @@ function timestamp(value) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function displayDate(value) {
-  return new Date(value).toLocaleString("en-GB", { timeZone: "Asia/Dubai" });
+function displayDate(value, language) {
+  const locale =
+    language === "ar" ? "ar" : language === "hi" ? "hi-IN" : "en-GB";
+  return new Date(value).toLocaleString(locale, { timeZone: "Asia/Dubai" });
 }
 
 export default function HomeContentSections({
   articlesResult,
   webinarsResult,
   language,
+  t,
 }) {
   const now = Date.now();
   const webinars = webinarsResult.rows
@@ -49,16 +52,16 @@ export default function HomeContentSections({
         <div className="wrap" data-reveal="left">
           <div className="home-preview-heading">
             <div>
-              <div className="eyebrow">LEARN WITH OUR EXPERTS</div>
-              <h2 className="home-preview-title">Upcoming Webinars</h2>
+              <div className="eyebrow">{t["webinars.eyebrow"]}</div>
+              <h2 className="home-preview-title">{t["webinars.title"]}</h2>
             </div>
             <Link className="home-view-all" href="/webinars">
-              View all webinars <ArrowRight size={17} />
+              {t["webinars.all"]} <ArrowRight size={17} />
             </Link>
           </div>
           {webinarsResult.error ? (
             <p role="alert" className="home-preview-message">
-              Webinars temporarily unavailable.
+              {t["webinars.unavailable"]}
             </p>
           ) : webinars.length ? (
             <div className="home-webinar-grid">
@@ -69,7 +72,7 @@ export default function HomeContentSections({
                     <div className="home-webinar-date">
                       <CalendarDays size={18} aria-hidden="true" />
                       <time dateTime={webinar.scheduled_at}>
-                        {displayDate(webinar.scheduled_at)} GST
+                        {displayDate(webinar.scheduled_at, language)} GST
                       </time>
                     </div>
                     <h3>{webinar.title}</h3>
@@ -83,7 +86,7 @@ export default function HomeContentSections({
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Join webinar ↗
+                        {t["webinars.join"]} ↗
                       </a>
                     )}
                   </article>
@@ -91,7 +94,7 @@ export default function HomeContentSections({
               })}
             </div>
           ) : (
-            <p className="home-preview-message">No upcoming webinars yet.</p>
+            <p className="home-preview-message">{t["webinars.none"]}</p>
           )}
         </div>
       </section>
@@ -100,21 +103,26 @@ export default function HomeContentSections({
         <div className="wrap section" data-reveal="right">
           <div className="home-preview-heading">
             <div>
-              <div className="eyebrow">KNOWLEDGE & INSIGHTS</div>
-              <h2 className="home-preview-title">Latest Articles</h2>
+              <div className="eyebrow">{t["articles.latestEyebrow"]}</div>
+              <h2 className="home-preview-title">{t["articles.latestTitle"]}</h2>
             </div>
             <Link className="home-view-all" href="/articles">
-              View all articles <ArrowRight size={17} />
+              {t["articles.viewAll"]} <ArrowRight size={17} />
             </Link>
           </div>
           {articlesResult.error ? (
             <p role="alert" className="home-preview-message">
-              Articles temporarily unavailable.
+              {t["articles.unavailable"]}
             </p>
           ) : articles.length ? (
-            <ArticleCards rows={articles} className="home-article-grid" />
+            <ArticleCards
+              rows={articles}
+              className="home-article-grid"
+              t={t}
+              language={language}
+            />
           ) : (
-            <p className="home-preview-message">No articles available yet.</p>
+            <p className="home-preview-message">{t["articles.none"]}</p>
           )}
         </div>
       </section>

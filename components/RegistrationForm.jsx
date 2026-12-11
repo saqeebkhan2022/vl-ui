@@ -14,16 +14,19 @@ const fields = [
   ["residence", "Country of residence", "text"],
 ];
 const documents = [
-  ["Terms & Conditions", "/policies/legal/terms-conditions.pdf"],
-  ["Privacy Policy", "/policies/legal/privacy-policy.pdf"],
-  ["Risk Disclosure", "/policies/legal/risk-disclosure.pdf"],
-  ["Introducer Disclosure", "/policies/legal/introducer-disclosure.pdf"],
-  ["Client (IB) Agreement", "/policies/legal/client-ib-agreement.pdf"],
+  ["f.terms", "/policies/legal/terms-conditions.pdf"],
+  ["f.privacy", "/policies/legal/privacy-policy.pdf"],
+  ["f.riskD", "/policies/legal/risk-disclosure.pdf"],
+  ["f.intro", "/policies/legal/introducer-disclosure.pdf"],
+  ["reg.clientAgreementName", "/policies/legal/client-ib-agreement.pdf"],
 ];
 
-function countryNames() {
+function countryNames(language) {
   if (typeof Intl.DisplayNames !== "function") return [];
-  const display = new Intl.DisplayNames(["en"], { type: "region" });
+  const display = new Intl.DisplayNames(
+    [language === "hi" ? "hi-IN" : language || "en"],
+    { type: "region" }
+  );
   const names = [];
   for (let first = 65; first <= 90; first += 1) {
     for (let second = 65; second <= 90; second += 1) {
@@ -32,12 +35,11 @@ function countryNames() {
       if (name && name !== code && !/unknown region/i.test(name)) names.push(name);
     }
   }
-  return [...new Set(names)].sort((a, b) => a.localeCompare(b));
+  const sortLocale = language === "hi" ? "hi-IN" : language || "en";
+  return [...new Set(names)].sort((a, b) => a.localeCompare(b, sortLocale));
 }
 
-const nationalities = countryNames();
-
-export default function RegistrationForm({ t }) {
+export default function RegistrationForm({ t, language }) {
   const [step, setStep] = useState(0);
   const [challenge, setChallenge] = useState(null);
   const [now, setNow] = useState(Date.now());
@@ -50,6 +52,7 @@ export default function RegistrationForm({ t }) {
   const [documentPreview, setDocumentPreview] = useState(null);
   const [brokers, setBrokers] = useState([]);
   const [agreed, setAgreed] = useState(false);
+  const nationalities = countryNames(language);
 
   useEffect(() => {
     let live = true;
@@ -108,17 +111,17 @@ export default function RegistrationForm({ t }) {
   }
 
   function deliveryMessage(delivery) {
-    if (delivery === "SENT") return "Welcome email sent.";
-    if (delivery === "FAILED") return "Email sending failed. Please contact support.";
-    if (delivery === "DEMO_NOT_SENT") return "Registration approved. Email was not sent because SMTP is not configured yet.";
-    if (delivery === "SENDING") return "Registration approved. Welcome email is being sent.";
-    return "Your registration is automatically approved after verification.";
+    if (delivery === "SENT") return t["done.deliverySent"];
+    if (delivery === "FAILED") return t["done.deliveryFailed"];
+    if (delivery === "DEMO_NOT_SENT") return t["done.deliveryDemo"];
+    if (delivery === "SENDING") return t["done.deliverySending"];
+    return t["done.deliveryApproved"];
   }
 
   return (
     <div className="registration">
-      <div className="eyebrow">CLIENT ONBOARDING</div>
-      <h1>{[t["reg.title"], t["otp.title"], "Registration complete"][step]}</h1>
+      <div className="eyebrow">{t["reg.eyebrow"]}</div>
+      <h1>{[t["reg.title"], t["otp.title"], t["done.title"]][step]}</h1>
       <div className="steps">
         {[t["reg.step1"], t["reg.step2"], t["reg.step3"]].map((label, index) => (
           <span className={index === step ? "current" : ""} key={label}>
@@ -144,14 +147,14 @@ export default function RegistrationForm({ t }) {
           <div className="formgrid">
             {fields.map(([name, label, type]) => (
               <label key={name}>
-                {t["reg." + name] || label}
+                {t[name === "mobile" ? "reg.mobileCode" : `reg.${name}`] || label}
                 <input
                   required
                   name={name}
                   type={type}
                   list={name === "nationality" ? "nationality-options" : undefined}
                   maxLength={name === "email" ? 254 : 100}
-                  defaultValue={name === "residence" ? "United Arab Emirates" : undefined}
+                  defaultValue={name === "residence" ? t["reg.uae"] : undefined}
                 />
               </label>
             ))}
@@ -161,20 +164,25 @@ export default function RegistrationForm({ t }) {
           </datalist>
           <div className="notice">
             <p>
-              I have read and agree to{" "}
+              {t["reg.agree1"]}{" "}
               {documents.map(([name, href], index) => (
                 <span key={href}>
-                  {index > 0 && (index === documents.length - 1 ? " and " : ", ")}
+                  {index > 0 &&
+                    (index === documents.length - 1
+                      ? t["common.and"]
+                      : ", ")}
                   <button
                     className="legal-document-link"
                     type="button"
-                    onClick={() => setDocumentPreview({ title: name, src: href })}
+                    onClick={() =>
+                      setDocumentPreview({ title: t[name], src: href })
+                    }
                   >
-                    {name}
+                    {t[name]}
                   </button>
                 </span>
               ))}
-              , and I accept the Client Agreement electronically.
+              {t["reg.agree2"]}
             </p>
             <button
               className="outline preview-button"
@@ -188,7 +196,7 @@ export default function RegistrationForm({ t }) {
                 run(() => openAgreementPreview(data));
               }}
             >
-              Preview personalized Client Agreement ↗
+              {t["reg.previewPersonalized"]} ↗
             </button>
             <label className="check">
               <input
@@ -198,7 +206,7 @@ export default function RegistrationForm({ t }) {
                 checked={agreed}
                 onChange={(event) => setAgreed(event.target.checked)}
               />
-              I have read and acknowledge the Client (IB) Agreement and the documents above. I understand this is a development demonstration.
+              {t["reg.consent"]}
             </label>
           </div>
           <button className="btn" disabled={busy || !agreed}>
@@ -220,7 +228,7 @@ export default function RegistrationForm({ t }) {
             });
           }}
         >
-          <p>A 6-digit verification code has been sent to your email.</p>
+          <p>{t["otp.emailSent"]}</p>
           <label>
             {t["otp.enter"]}
             <input
@@ -253,7 +261,7 @@ export default function RegistrationForm({ t }) {
 
       {step === 2 && result && (
         <>
-          <p>Reference: <strong>{result.ref}</strong></p>
+          <p>{t["done.reference"]}: <strong>{result.ref}</strong></p>
           <p role="status">{deliveryMessage(result.delivery)}</p>
           <button
             className="btn"
@@ -264,9 +272,9 @@ export default function RegistrationForm({ t }) {
               result.ref,
             ))}
           >
-            Download my agreement PDF
+            {t["done.downloadAgreement"]}
           </button>
-          <h2>Choose a partner broker</h2>
+          <h2>{t["done.choose"]}</h2>
           <div className="cards">
             {brokers.map((item) => (
               <article key={item.id || item.name}>
@@ -302,35 +310,50 @@ export default function RegistrationForm({ t }) {
                     window.location.assign("/");
                   })}
                 >
-                  {broker === item.name ? "Selected ✓" : "Select broker"}
+                  {broker === item.name
+                    ? `${t["done.selectedBroker"]} ✓`
+                    : t["done.selectBroker"]}
                 </button>
               </article>
             ))}
           </div>
-          {!brokers.length && <p>No active brokers are currently available.</p>}
-          <p>Select a broker to complete your registration and send the welcome email.</p>
+          {!brokers.length && <p>{t["done.noBrokers"]}</p>}
+          <p>{t["done.completeRegistration"]}</p>
         </>
       )}
 
       {(preview || documentPreview) && (
-        <div className="pdf-overlay" role="dialog" aria-modal="true" aria-label={documentPreview?.title || "Agreement PDF preview"}>
+        <div
+          className="pdf-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={documentPreview?.title || t["registration.agreementPreview"]}
+        >
           <section>
             <div className="pdf-toolbar">
-              <strong>{documentPreview?.title || "Personalized agreement preview"}</strong>
+              <strong>
+                {documentPreview?.title || t["registration.personalizedPreview"]}
+              </strong>
               <a
                 className="btn"
                 href={documentPreview?.src || preview}
                 download={documentPreview ? `${documentPreview.title}.pdf` : "Victory-Line-Agreement-Preview.pdf"}
               >
-                Download PDF
+                {t["registration.downloadPdf"]}
               </a>
-              <button type="button" onClick={() => { setPreview(""); setDocumentPreview(null); }}>
-                Close ×
+              <button
+                type="button"
+                onClick={() => {
+                  setPreview("");
+                  setDocumentPreview(null);
+                }}
+              >
+                {t["common.close"]} ×
               </button>
             </div>
             <iframe
               src={documentPreview?.src || preview}
-              title={documentPreview?.title || "Client agreement PDF"}
+              title={documentPreview?.title || t["registration.clientAgreementPdf"]}
             />
           </section>
         </div>
